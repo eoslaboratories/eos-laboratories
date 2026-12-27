@@ -3,6 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search Products | EOS Laboratories</title>
+<meta name="description" content="Search the EOS Laboratories catalogue by product name, code or category.">
+<meta name="robots" content="noindex, follow">
+<meta name="author" content="EOS Laboratories">
+<meta name="theme-color" content="#F26B21">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EOS Laboratories">
+<meta property="og:title" content="Search Products | EOS Laboratories">
+<meta property="og:description" content="Search the EOS Laboratories catalogue by product name, code or category.">
+<meta property="og:image" content="https://eoslab.in/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Search Products | EOS Laboratories">
+<meta name="twitter:description" content="Search the EOS Laboratories catalogue by product name, code or category.">
+<meta name="twitter:image" content="https://eoslab.in/og-image.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#F26B21">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="msapplication-config" content="/browserconfig.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Search","url":"https://eoslab.in/search.html"}</script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -17,30 +38,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;display=swap" rel="stylesheet">
   <style>body{margin:0;background:#fff;font-family:var(--font-body);}:root{--ink:#2B2F36;}*{box-sizing:border-box;}a{color:inherit;text-decoration:none;}.serif{font-family:'Cormorant Garamond',Georgia,serif;}.crumb a:hover{color:var(--eos-orange)}.sr:hover{background:#FAFAF8}.sr:hover .sr-code{color:var(--eos-orange)}.fld{height:48px;border:1px solid #D9DEE3;border-radius:10px;background:#FAFAF8;padding:0 16px;font-size:15px;color:var(--ink);outline:none}.fld:focus{border-color:#F26B21}</style>
-  <!-- data-eos-seo -->
-  <title>Search — EOS Laboratories</title>
-  <meta name="description" content="Search the EOS Laboratories catalogue by product name, code or category.">
-  <link rel="canonical" href="https://eoslab.in/search.html">
-  <meta name="robots" content="index, follow">
-  <meta name="author" content="EOS Laboratories">
-  <meta name="theme-color" content="#F26B21">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="EOS Laboratories">
-  <meta property="og:title" content="Search — EOS Laboratories">
-  <meta property="og:description" content="Search the EOS Laboratories catalogue by product name, code or category.">
-  <meta property="og:url" content="https://eoslab.in/search.html">
-  <meta property="og:image" content="https://eoslab.in/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Search — EOS Laboratories">
-  <meta name="twitter:description" content="Search the EOS Laboratories catalogue by product name, code or category.">
-  <meta name="twitter:image" content="https://eoslab.in/og-image.png">
-  <link rel="icon" href="/favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#F26B21">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <meta name="msapplication-config" content="/browserconfig.xml">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Search","url":"https://eoslab.in/search.html"}</script>
   <link rel="stylesheet" href="responsive.css">
 </helmet>
 <div style="max-width:100%;overflow-x:clip;color:var(--ink)">
@@ -48,7 +45,7 @@
 
   <section style="background:var(--eos-gray-100);padding:48px 40px">
     <div style="max-width:1180px;margin:0 auto">
-      <div class="crumb" style="font-size:12.5px;color:var(--eos-gray-400);margin-bottom:14px"><a href="index.html">Home</a> / <span style="color:var(--ink)">Search</span></div>
+      <div class="crumb" style="font-size:12.5px;color:var(--eos-gray-400);margin-bottom:14px"><a href="/">Home</a> / <span style="color:var(--ink)">Search</span></div>
       <span style="color:var(--eos-orange);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Search Results</span>
       <h1 class="serif" style="font-size:clamp(28px,3.4vw,42px);line-height:1.12;font-weight:600;margin:12px 0 6px">{{ heading }}</h1>
       <input value="{{ query }}" onChange="{{ onSearch }}" type="text" placeholder="Search products, media, reagents or codes..." class="fld" style="width:100%;max-width:560px;margin-top:14px">
@@ -111,9 +108,9 @@ class Component extends DCLogic {
     const q = this.state.query.trim().toLowerCase();
     let results = data;
     if (this.state.cat) results = results.filter(p => p.cat === this.state.cat);
-    if (q) results = results.filter(p => p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q));
+    if (q) results = results.filter(p => window.EOS_SEARCH_TEXT(p).includes(q));
     else results = [];
-    const mapped = results.slice(0, 100).map(p => ({ code: p.code, name: p.name, cat: this.CATNAME[p.cat], href: 'products.html?p=' + encodeURIComponent(p.code) }));
+    const mapped = results.slice(0, 100).map(p => ({ code: p.code, name: p.name, cat: this.CATNAME[p.cat], href: window.EOS_URL.product(p) }));
     const polyKeywords = ['polydisc', 'poly disc', 'combination', 'combi', 'ring', 'panel', 'multi', 'multidisc', '8 antibiotic', '10 antibiotic', '12 antibiotic', '20 antibiotic', 'octodisc', 'dodeca'];
     const showFeature = q.length > 1 && polyKeywords.some(k => q.includes(k));
     return {

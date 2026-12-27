@@ -7,7 +7,7 @@
 > Tagline: Precision. Quality. Trust. Pricing is available on request only.
 
 ## Key pages
-- [Home](https://eoslab.in/index.html): Company overview and product portfolio.
+- [Home](https://eoslab.in/): Company overview and product portfolio.
 - [About](https://eoslab.in/about.html): Manufacturer profile, quality systems, brand values.
 - [Products](https://eoslab.in/products.html): Full catalogue (550+ references) with category, subcategory and media-type filtering.
 - [Manufacturing](https://eoslab.in/manufacturing.html): Six-stage manufacturing process and controlled environments.
@@ -18,10 +18,10 @@
 - [Contact](https://eoslab.in/contact.html): eoslab@yahoo.com, +91 9892652032.
 
 ## Product categories
-- Ready-to-Use Culture Media (products.html?cat=rtu)
-- Dehydrated Culture Media (products.html?cat=dcm)
-- Antibiotic Susceptibility Testing (products.html?cat=ast)
+- Ready-to-Use Culture Media (https://eoslab.in/range/ready-to-use-culture-media.html)
+- Dehydrated Culture Media (https://eoslab.in/range/dehydrated-culture-media.html)
+- Antibiotic Susceptibility Testing (https://eoslab.in/range/antibiotic-susceptibility-testing.html)
 
 ## Notes
 - No prices are published anywhere; all pricing is quoted on request.
-- Individual product pages: products.html?p=CODE
+- Every product has its own page under https://eoslab.in/product/. The full list is in https://eoslab.in/sitemap.xml.
