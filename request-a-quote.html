@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@
   <script src="./google-forms.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;display=swap" rel="stylesheet">
-  <style>body{margin:0;background:#fff;font-family:var(--font-body);}:root{--ink:#2B2F36;}*{box-sizing:border-box;}a{color:inherit;text-decoration:none;}.serif{font-family:'Cormorant Garamond',Georgia,serif;}.crumb a:hover{color:#F26B21}
+  <style>body{margin:0;background:#fff;font-family:var(--font-body);}:root{--ink:#2B2F36;}*{box-sizing:border-box;}a{color:inherit;text-decoration:none;}.serif{font-family:'Cormorant Garamond',Georgia,serif;}.crumb a:hover{color:var(--eos-orange)}
   .fld{width:100%;height:46px;border:1px solid #D9DEE3;border-radius:6px;background:#FAFAF8;padding:0 14px;font-size:14px;color:var(--ink);outline:none;font-family:var(--font-body)}
   .fld:focus{border-color:#F26B21}textarea.fld{height:120px;padding:12px 14px;resize:vertical}</style>
   <!-- data-eos-seo -->
@@ -85,18 +85,18 @@
           <div style="margin-top:18px;background:#EAF6EE;border:1px solid #BFE3CC;color:#1B7A3D;font-size:13.5px;padding:14px 16px;border-radius:6px">Thank you. Your enquiry has been submitted successfully. Our team will contact you shortly.</div>
         </sc-if>
         <sc-if value="{{ errored }}" hint-placeholder-val="{{ false }}">
-          <div style="margin-top:18px;background:#FBEBEB;border:1px solid #E5B8B8;color:#A32A2A;font-size:13.5px;padding:14px 16px;border-radius:6px">Unable to submit your enquiry. Please try again later.</div>
+          <div style="margin-top:18px;background:#FBEBEB;border:1px solid #E5B8B8;color:#A32A2A;font-size:13.5px;padding:14px 16px;border-radius:6px">We could not send your enquiry. Please check the required fields and try again, or contact us on WhatsApp or +91 9892652032.</div>
         </sc-if>
       </form>
       <div>
         <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:14px">Direct Contact</div>
         <div style="display:flex;flex-direction:column;gap:14px;font-size:14px;color:var(--eos-gray-700)">
-          <div><div style="font-size:12px;color:var(--eos-gray-400)">Email</div><a data-eos-mail href="#" style="font-weight:600" style-hover="color:#F26B21">eoslab [at] yahoo.com</a></div>
+          <div><div style="font-size:12px;color:var(--eos-gray-400)">Email</div><a data-eos-mail href="#" style="font-weight:600" style-hover="color:var(--eos-orange)">eoslab [at] yahoo.com</a></div>
           <div><div style="font-size:12px;color:var(--eos-gray-400)">Phone</div><span style="font-weight:600">+91 9892652032</span></div>
           <div><div style="font-size:12px;color:var(--eos-gray-400)">Address</div>Neminath Industrial Estate,<br>Vasai East, Mumbai, India</div>
           <div><div style="font-size:12px;color:var(--eos-gray-400)">Hours</div>Mon–Sat, 9:00–18:00 IST</div>
         </div>
-        <a href="downloads.html" style="display:inline-block;margin-top:24px;border:1px solid var(--color-border-default);color:var(--ink);font-size:13.5px;font-weight:600;padding:12px 22px;border-radius:2px" style-hover="border-color:var(--eos-orange);color:var(--eos-orange)">Download catalogue →</a>
+        <a href="downloads.html?doc=EOS%20Master%20Product%20Catalogue%202026%E2%80%9327" style="display:inline-block;margin-top:24px;border:1px solid var(--color-border-default);color:var(--ink);font-size:13.5px;font-weight:600;padding:12px 22px;border-radius:2px" style-hover="border-color:var(--eos-orange);color:var(--eos-orange)">Request catalogue →</a>
       </div>
     </div>
   </section>
@@ -123,7 +123,9 @@ class Component extends DCLogic {
       formType: 'quote',
       company: val('Company'), contactPerson: val('Contact Person'), email: val('Email'),
       phone: val('Phone'), productName: val('Product Name'), productCode: val('Product Code'),
-      category: val('Product Category'), quantity: val('Quantity'), message: val('Message')
+      category: val('Product Category'), quantity: val('Quantity'), country: val('Country'),
+      // Country is repeated in the message so it is kept even if the sheet has no Country column
+      message: [val('Message'), val('Country') ? 'Country: ' + val('Country') : ''].filter(Boolean).join('\n')
     }).then(() => { this.setState({ submitted: true, sending: false }); f.reset(); })
       .catch(() => this.setState({ errored: true, sending: false }));
   }

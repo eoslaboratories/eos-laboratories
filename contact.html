@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,7 +16,7 @@
   <script src="./google-forms.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;display=swap" rel="stylesheet">
-  <style>body{margin:0;background:#fff;font-family:var(--font-body);}:root{--ink:#2B2F36;}*{box-sizing:border-box;}a{color:inherit;text-decoration:none;}.serif{font-family:'Cormorant Garamond',Georgia,serif;}.crumb a:hover{color:#F26B21}.fld{width:100%;height:46px;border:1px solid #D9DEE3;border-radius:6px;background:#FAFAF8;padding:0 14px;font-size:14px;color:var(--ink);outline:none;font-family:var(--font-body)}.fld:focus{border-color:#F26B21}textarea.fld{height:120px;padding:12px 14px;resize:vertical}</style>
+  <style>body{margin:0;background:#fff;font-family:var(--font-body);}:root{--ink:#2B2F36;}*{box-sizing:border-box;}a{color:inherit;text-decoration:none;}.serif{font-family:'Cormorant Garamond',Georgia,serif;}.crumb a:hover{color:var(--eos-orange)}.fld{width:100%;height:46px;border:1px solid #D9DEE3;border-radius:6px;background:#FAFAF8;padding:0 14px;font-size:14px;color:var(--ink);outline:none;font-family:var(--font-body)}.fld:focus{border-color:#F26B21}textarea.fld{height:120px;padding:12px 14px;resize:vertical}</style>
   <!-- data-eos-seo -->
   <title>Contact — EOS Laboratories</title>
   <meta name="description" content="Contact the EOS Laboratories technical team. Email eoslab@yahoo.com or call +91 9892652032. Mumbai, India.">
@@ -60,8 +60,8 @@
       <div>
         <div style="display:flex;flex-direction:column;gap:22px">
           <div><div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--eos-gray-400)">Head Office</div><div style="font-size:15px;color:var(--ink);margin-top:8px;line-height:1.6">EOS Laboratories<br>Neminath Industrial Estate,<br>Vasai East, Mumbai, India</div></div>
-          <div><div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--eos-gray-400)">Email</div><a data-eos-mail href="#" style="font-size:15px;color:var(--ink);margin-top:8px;display:block;font-weight:600" style-hover="color:#F26B21">eoslab [at] yahoo.com</a></div>
-          <div><div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--eos-gray-400)">Phone</div><div style="font-size:15px;color:var(--ink);margin-top:8px;font-weight:600">+91 9892652032</div></div>
+          <div><div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--eos-gray-400)">Email</div><a data-eos-mail href="#" style="font-size:15px;color:var(--ink);margin-top:8px;display:block;font-weight:600" style-hover="color:var(--eos-orange)">eoslab [at] yahoo.com</a></div>
+          <div><div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--eos-gray-400)">Phone</div><div style="font-size:15px;color:var(--ink);margin-top:8px;font-weight:600"><a href="tel:+919892652032">+91 9892652032</a></div></div>
           <div><div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--eos-gray-400)">Business Hours</div><div style="font-size:15px;color:var(--ink);margin-top:8px">Mon–Sat, 9:00–18:00 IST</div></div>
         </div>
       </div>
@@ -74,13 +74,13 @@
           <div><label for="c-phone" style="font-size:12px;font-weight:600;color:var(--eos-gray-700);display:block;margin-bottom:6px">Phone</label><input id="c-phone" name="Phone" class="fld"></div>
           <div><label for="c-country" style="font-size:12px;font-weight:600;color:var(--eos-gray-700);display:block;margin-bottom:6px">Country</label><input id="c-country" name="Country" class="fld"></div>
         </div>
-        <div style="margin-top:16px"><label for="c-msg" style="font-size:12px;font-weight:600;color:var(--eos-gray-700);display:block;margin-bottom:6px">Message *</label><textarea id="c-msg" name="Message" class="fld" required></textarea></div>
+        <div style="margin-top:16px"><label for="c-msg" style="font-size:12px;font-weight:600;color:var(--eos-gray-700);display:block;margin-bottom:6px">Message *</label><textarea id="c-msg" name="Message" class="fld" required defaultValue="{{ prefill }}"></textarea></div>
         <button type="submit" disabled="{{ sending }}" style="margin-top:20px;background:var(--eos-orange);color:#fff;font-size:14px;font-weight:600;padding:15px 30px;border:none;border-radius:2px;cursor:pointer;opacity:{{ btnOpacity }}" style-hover="background:var(--eos-orange-600)">{{ btnLabel }}</button>
         <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
           <div style="margin-top:18px;background:#EAF6EE;border:1px solid #BFE3CC;color:#1B7A3D;font-size:13.5px;padding:14px 16px;border-radius:6px">Thank you. Your enquiry has been submitted successfully. Our team will contact you shortly.</div>
         </sc-if>
         <sc-if value="{{ errored }}" hint-placeholder-val="{{ false }}">
-          <div style="margin-top:18px;background:#FBEBEB;border:1px solid #E5B8B8;color:#A32A2A;font-size:13.5px;padding:14px 16px;border-radius:6px">Unable to submit your enquiry. Please try again later.</div>
+          <div style="margin-top:18px;background:#FBEBEB;border:1px solid #E5B8B8;color:#A32A2A;font-size:13.5px;padding:14px 16px;border-radius:6px">We could not send your enquiry. Please check the required fields and try again, or contact us on WhatsApp or +91 9892652032.</div>
         </sc-if>
       </form>
     </div>
@@ -92,7 +92,12 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { submitted: false, sending: false, errored: false };
+  state = { prefill: this.prefillFromLink(), submitted: false, sending: false, errored: false };
+  // Links such as contact.html?code=ER158 start the message with that product code
+  prefillFromLink() {
+    const code = new URLSearchParams(window.location.search).get('code');
+    return code ? 'I would like information about product ' + code + '.' : '';
+  }
   submit(e) {
     e.preventDefault();
     if (this.state.sending || this.state.submitted) return;
@@ -113,6 +118,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     return {
+      prefill: this.state.prefill,
       submitted: this.state.submitted,
       sending: this.state.sending,
       errored: this.state.errored,

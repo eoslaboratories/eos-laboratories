@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,7 +16,7 @@
   <script src="./catalogue-data.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;display=swap" rel="stylesheet">
-  <style>body{margin:0;background:#fff;font-family:var(--font-body);}:root{--ink:#2B2F36;}*{box-sizing:border-box;}a{color:inherit;text-decoration:none;}.serif{font-family:'Cormorant Garamond',Georgia,serif;}.crumb a:hover{color:#F26B21}.hovcard:hover{border-color:var(--eos-orange)!important}.faq summary::-webkit-details-marker{display:none}.faq summary{list-style:none;cursor:pointer}.faq[open] .faq-plus{transform:rotate(45deg)}</style>
+  <style>body{margin:0;background:#fff;font-family:var(--font-body);}:root{--ink:#2B2F36;}*{box-sizing:border-box;}a{color:inherit;text-decoration:none;}.serif{font-family:'Cormorant Garamond',Georgia,serif;}.crumb a:hover{color:var(--eos-orange)}.hovcard:hover{border-color:var(--eos-orange)!important}.faq summary::-webkit-details-marker{display:none}.faq summary{list-style:none;cursor:pointer}.faq[open] .faq-plus{transform:rotate(45deg)}</style>
   <!-- data-eos-seo -->
   <title>Industry Solutions — EOS Laboratories</title>
   <meta name="description" content="EOS microbiology products, applications, standards and documentation tailored to your industry.">
@@ -106,7 +106,7 @@
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:28px">
         <sc-for list="{{ featured }}" as="p" hint-placeholder-count="4">
           <div class="hovcard" style="background:#fff;border:1px solid var(--color-border-default);border-radius:6px;overflow:hidden;display:flex;flex-direction:column">
-            <a href="{{ p.href }}"><image-slot id="{{ p.imgId }}" shape="rect" placeholder="{{ p.imgPlaceholder }}" style="width:100%;height:130px"></image-slot></a>
+            <a href="{{ p.href }}" aria-label="{{ p.name }}"><image-slot id="{{ p.imgId }}" shape="rect" placeholder="{{ p.imgPlaceholder }}" style="width:100%;height:130px"></image-slot></a>
             <div style="padding:14px 15px 16px;display:flex;flex-direction:column;flex:1">
               <div style="font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--eos-orange)">{{ p.familyName }}</div>
               <a href="{{ p.href }}" style="font-size:14px;font-weight:600;margin-top:6px;line-height:1.3" style-hover="color:var(--eos-orange)">{{ p.name }}</a>
@@ -126,7 +126,7 @@
   <section style="padding:72px 40px">
     <div style="max-width:1280px;margin:0 auto">
       <span style="color:var(--eos-orange);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Why EOS</span>
-      <h2 class="serif" style="font-size:clamp(26px,3vw,38px);font-weight:600;margin:10px 0 26px">Engineered for {{ data.name }} laboratories.</h2>
+      <h2 class="serif" style="font-size:clamp(26px,3vw,38px);font-weight:600;margin:10px 0 26px">Engineered for {{ data.name }}.</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0;border-top:1px solid var(--color-border-default)">
         <sc-for list="{{ whyEos }}" as="w" hint-placeholder-count="6">
           <div style="padding:26px 24px 26px 0;border-bottom:1px solid var(--color-border-default);border-right:1px solid var(--color-border-default)">
@@ -172,12 +172,12 @@
   <!-- 8. DOWNLOADS -->
   <section style="padding:20px 40px 56px">
     <div style="max-width:1280px;margin:0 auto">
-      <span style="color:var(--eos-orange);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Downloads</span>
+      <span style="color:var(--eos-orange);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Documents</span>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:22px">
         <sc-for list="{{ downloads }}" as="d" hint-placeholder-count="3">
-          <a href="downloads.html" class="hovcard" style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--color-border-default);border-radius:6px;padding:20px 22px" style-hover="border-color:var(--eos-orange)">
+          <a href="{{ d.href }}" class="hovcard" style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--color-border-default);border-radius:6px;padding:20px 22px" style-hover="border-color:var(--eos-orange)">
             <div><div style="font-size:10.5px;font-weight:700;letter-spacing:.07em;color:var(--eos-orange)">{{ d.tag }}</div><div style="font-size:14.5px;font-weight:600;margin-top:6px">{{ d.title }}</div></div>
-            <span style="color:var(--eos-gray-400);font-size:16px">↓</span>
+            <span style="color:var(--eos-gray-400);font-size:16px">→</span>
           </a>
         </sc-for>
       </div>
@@ -237,9 +237,9 @@ class Component extends DCLogic {
       featuredCats: ['rtu','ast'],
       standards: [{t:'ISO 15189',d:'Medical laboratory competence'},{t:'CLSI',d:'AST performance standards'},{t:'EUCAST',d:'Breakpoint & potency criteria'},{t:'ISO 11133',d:'Culture media QC'}],
       faqs: [{q:'Are EOS media suitable for accredited clinical laboratories?',a:'Yes. All media are manufactured under ISO 13485 and performance-tested to ISO 11133 against reference strains, with a Certificate of Analysis for every lot.'},
-        {q:'Do your antibiotic discs follow CLSI or EUCAST?',a:'Both. Disc potencies are manufactured and certified to CLSI and EUCAST standards; the applicable standard is stated on documentation.'},
-        {q:'What shelf life do ready-to-use plates have?',a:'Typically 12–18 months at 2–8°C depending on formulation, with the expiry printed on each pack.'},
-        {q:'Can I obtain lot-specific documentation?',a:'Yes — COA, IFU and SDS are available for every reference and lot on request via the Downloads page.'},
+        {q:'Do your antibiotic discs follow CLSI or EUCAST?',a:'Both. Disc potencies are manufactured to CLSI and EUCAST potency standards; the applicable standard is stated on documentation.'},
+        {q:'What shelf life do ready-to-use plates have?',a:'Shelf life varies by product. The expiry date is printed on each pack, and our team can confirm the current figure before you order.'},
+        {q:'Can I obtain lot-specific documentation?',a:'Yes — COA, IFU and SDS are available for every reference and lot on request via the Document Requests page.'},
         {q:'Do you supply transport media for fastidious organisms?',a:'Yes, Amies (with/without charcoal) and Stuart transport systems are available to maintain viability in transit.'}] },
     pharmaceutical: { name: 'Pharmaceutical', heroPlaceholder: 'Pharmaceutical QC cleanroom, environmental monitoring',
       tagline: 'Pharmacopoeial media for sterility, bioburden and environmental monitoring under GMP.',
@@ -350,10 +350,11 @@ class Component extends DCLogic {
     const related = Object.keys(this.DB).filter(k => k !== this.state.key)
       .map(k => ({ name: this.DB[k].name, href: 'industry.html?ind=' + k }));
     const downloads = [
-      { tag: 'PDF · CATALOGUE', title: 'EOS Master Catalogue 2026–27' },
-      { tag: 'PDF · BROCHURE', title: d.name + ' Solutions Brochure' },
-      { tag: 'PDF · CERTIFICATE', title: 'ISO 9001 & 13485 Certificates' }
+      { tag: 'REQUEST · CATALOGUE', title: 'EOS Master Catalogue 2026–27' },
+      { tag: 'REQUEST · BROCHURE', title: d.name + ' Solutions Brochure' },
+      { tag: 'REQUEST · CERTIFICATE', title: 'ISO 9001 & 13485 Certificates' }
     ];
+    downloads.forEach(x => { x.href = 'downloads.html?doc=' + encodeURIComponent(x.title); });
     return { data: d, whyEos: this.WHY, featured, related, downloads };
   }
 }

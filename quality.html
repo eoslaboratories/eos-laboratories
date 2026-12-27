@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,7 @@
   <script src="ds-bundle.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;display=swap" rel="stylesheet">
-  <style>body{margin:0;background:#fff;font-family:var(--font-body);}:root{--ink:#2B2F36;}*{box-sizing:border-box;}a{color:inherit;text-decoration:none;}.serif{font-family:'Cormorant Garamond',Georgia,serif;}.crumb a:hover{color:#F26B21}.docrow:hover{background:#FAFAF8}.docrow:hover .doc-cta{color:#F26B21}</style>
+  <style>body{margin:0;background:#fff;font-family:var(--font-body);}:root{--ink:#2B2F36;}*{box-sizing:border-box;}a{color:inherit;text-decoration:none;}.serif{font-family:'Cormorant Garamond',Georgia,serif;}.crumb a:hover{color:var(--eos-orange)}.docrow:hover{background:#FAFAF8}.docrow:hover .doc-cta{color:var(--eos-orange)}</style>
   <!-- data-eos-seo -->
   <title>Quality &amp; Compliance — EOS Laboratories</title>
   <meta name="description" content="ISO 9001, ISO 13485 and ISO 11133 quality systems. Request COA, SDS, IFU and technical documentation for every EOS product reference and lot.">
@@ -63,7 +63,7 @@
             <span style="font-size:11px;letter-spacing:.08em;color:var(--eos-gray-400);width:56px;flex-shrink:0;font-weight:700">{{ d.code }}</span>
             <div><div style="font-size:16px;font-weight:600">{{ d.title }}</div><div style="font-size:13px;color:var(--eos-gray-400);margin-top:4px">{{ d.desc }}</div></div>
           </div>
-          <span class="doc-cta" style="font-size:13px;font-weight:600;color:var(--eos-gray-700);flex-shrink:0">Access →</span>
+          <span class="doc-cta" style="font-size:13px;font-weight:600;color:var(--eos-gray-700);flex-shrink:0">Request →</span>
         </a>
       </sc-for>
     </div>
@@ -71,7 +71,7 @@
 
   <section style="background:var(--eos-gray-100);padding:64px 40px">
     <div style="max-width:1280px;margin:0 auto">
-      <span style="color:var(--eos-orange);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Certifications</span>
+      <span style="color:var(--eos-orange);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Certifications &amp; Standards</span>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;margin-top:24px">
         <sc-for list="{{ certs }}" as="c" hint-placeholder-count="4">
           <div style="background:#fff;border:1px solid var(--color-border-default);border-radius:4px;padding:26px">
@@ -96,7 +96,7 @@ class Component extends DCLogic {
     { code: 'COA', title: 'Certificate of Analysis', desc: 'Batch-specific analytical results with reference ranges and method of analysis.' },
     { code: 'IFU', title: 'Instructions for Use', desc: 'Validated preparation procedures, storage conditions and application guidelines.' },
     { code: 'SDS', title: 'Safety Data Sheet', desc: 'Full hazard classification, handling precautions and disposal information.' },
-    { code: 'TDS', title: 'Technical Data Sheet', desc: 'Performance specifications and third-party validation data.' },
+    { code: 'TDS', title: 'Technical Data Sheet', desc: 'Performance specifications and quality control data.' },
     { code: 'ISO', title: 'ISO Certificates', desc: 'ISO 9001 and ISO 13485 quality management system certification.' },
     { code: 'TRACE', title: 'Batch Traceability', desc: 'Raw materials to distribution: complete audit-ready chain of custody.' }
   ];

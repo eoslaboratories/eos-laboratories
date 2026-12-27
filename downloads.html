@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@
   <script src="./google-forms.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&amp;display=swap" rel="stylesheet">
-  <style>body{margin:0;background:#fff;font-family:var(--font-body);}:root{--ink:#2B2F36;}*{box-sizing:border-box;}a{color:inherit;text-decoration:none;}.serif{font-family:'Cormorant Garamond',Georgia,serif;}.crumb a:hover{color:#F26B21}.dl-row:hover{background:#FAFAF8}.doccard{transition:border-color .2s,transform .2s}.doccard:hover{border-color:var(--eos-orange)}.fld{width:100%;height:44px;border:1px solid #D9DEE3;border-radius:8px;background:#FAFAF8;padding:0 14px;font-size:14px;color:var(--ink);outline:none;font-family:var(--font-body)}.fld:focus{border-color:#F26B21}textarea.fld{height:100px;padding:12px 14px;resize:vertical}@keyframes modIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}</style>
+  <style>body{margin:0;background:#fff;font-family:var(--font-body);}:root{--ink:#2B2F36;}*{box-sizing:border-box;}a{color:inherit;text-decoration:none;}.serif{font-family:'Cormorant Garamond',Georgia,serif;}.crumb a:hover{color:var(--eos-orange)}.dl-row:hover{background:#FAFAF8}.doccard{transition:border-color .2s,transform .2s}.doccard:hover{border-color:var(--eos-orange)}.fld{width:100%;height:44px;border:1px solid #D9DEE3;border-radius:8px;background:#FAFAF8;padding:0 14px;font-size:14px;color:var(--ink);outline:none;font-family:var(--font-body)}.fld:focus{border-color:#F26B21}textarea.fld{height:100px;padding:12px 14px;resize:vertical}@keyframes modIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}</style>
   <!-- data-eos-seo -->
   <title>Document Requests — COA, SDS &amp; Technical Documents — EOS Laboratories</title>
   <meta name="description" content="Request Certificates of Analysis (CoA), Safety Data Sheets (SDS), catalogues, technical documentation and certifications from EOS Laboratories.">
@@ -116,14 +116,14 @@
             <div><label for="d-person" style="font-size:12px;font-weight:600;color:var(--eos-gray-700);display:block;margin-bottom:5px">Contact Person *</label><input id="d-person" name="Contact Person" class="fld" required></div>
             <div><label for="d-co" style="font-size:12px;font-weight:600;color:var(--eos-gray-700);display:block;margin-bottom:5px">Company *</label><input id="d-co" name="Company" class="fld" required></div>
             <div><label for="d-email" style="font-size:12px;font-weight:600;color:var(--eos-gray-700);display:block;margin-bottom:5px">Email *</label><input id="d-email" name="Email" class="fld" type="email" required></div>
-            <div><label for="d-doc" style="font-size:12px;font-weight:600;color:var(--eos-gray-700);display:block;margin-bottom:5px">Document Required *</label><select id="d-doc" name="Document Required" class="fld" required><option value="">Select…</option><option value="COA">COA</option><option value="SDS">SDS</option><option value="Technical Data Sheet">Technical Data Sheet</option><option value="Brochure">Brochure</option></select></div>
+            <div><label for="d-doc" style="font-size:12px;font-weight:600;color:var(--eos-gray-700);display:block;margin-bottom:5px">Document Required *</label><select id="d-doc" name="Document Required" class="fld" required><option value="">Select…</option><option value="COA">COA</option><option value="SDS">SDS</option><option value="Technical Data Sheet">Technical Data Sheet</option><option value="Brochure">Brochure</option><option value="Catalogue">Catalogue</option><option value="Guide">Guide</option><option value="Instructions for Use">Instructions for Use</option><option value="ISO Certificate">ISO Certificate</option></select></div>
             <div><label for="d-pname" style="font-size:12px;font-weight:600;color:var(--eos-gray-700);display:block;margin-bottom:5px">Product Name (optional)</label><input id="d-pname" name="Product Name" class="fld" defaultValue="{{ prefillName }}"></div>
             <div><label for="d-code" style="font-size:12px;font-weight:600;color:var(--eos-gray-700);display:block;margin-bottom:5px">Product Code (optional)</label><input id="d-code" name="Product Code" class="fld" defaultValue="{{ prefillCode }}"></div>
           </div>
           <div style="margin-top:14px"><label for="d-msg" style="font-size:12px;font-weight:600;color:var(--eos-gray-700);display:block;margin-bottom:5px">Message</label><textarea id="d-msg" name="Message" class="fld" defaultValue="{{ prefillMsg }}" placeholder="Document type, lot number, intended use..."></textarea></div>
           <button type="submit" disabled="{{ sending }}" style="cursor:pointer;margin-top:18px;background:var(--eos-orange);color:#fff;border:none;border-radius:2px;font-size:14px;font-weight:600;padding:14px 28px;opacity:{{ btnOpacity }}" style-hover="background:var(--eos-orange-600)">{{ btnLabel }}</button>
           <sc-if value="{{ errored }}" hint-placeholder-val="{{ false }}">
-            <div style="margin-top:14px;background:#FBEBEB;border:1px solid #E5B8B8;color:#A32A2A;font-size:13px;padding:12px 14px;border-radius:6px">Unable to submit your enquiry. Please try again later.</div>
+            <div style="margin-top:14px;background:#FBEBEB;border:1px solid #E5B8B8;color:#A32A2A;font-size:13px;padding:12px 14px;border-radius:6px">We could not send your enquiry. Please check the required fields and try again, or contact us on WhatsApp or +91 9892652032.</div>
           </sc-if>
         </form>
         </sc-if>
@@ -139,9 +139,20 @@
 class Component extends DCLogic {
   state = { query: '', ready: false, modalOpen: false, submitted: false, sending: false, errored: false, modalTitle: '', prefillCode: '', prefillName: '', prefillMsg: '' };
   componentDidMount() {
-    const doc = new URLSearchParams(window.location.search).get('doc');
-    if (doc) this.setState({ modalOpen: true, submitted: false, modalTitle: doc, prefillMsg: 'Requesting: ' + doc + '.' });
-    const wait = () => { if (!window.EOS_CATALOGUE) { setTimeout(wait, 40); return; } this.setState({ ready: true }); };
+    const params = new URLSearchParams(window.location.search);
+    const doc = params.get('doc');
+    const type = this.TYPES[(params.get('type') || '').toUpperCase()];
+    const code = params.get('code') || '';
+    if (doc) this.open(doc, '', 'Requesting: ' + doc + '.', '', this.optionFor(doc));
+    const wait = () => {
+      if (!window.EOS_CATALOGUE) { setTimeout(wait, 40); return; }
+      this.setState({ ready: true });
+      // Links such as downloads.html?type=COA&code=ER158 open the form with that product filled in
+      if (!doc && type) {
+        const p = window.EOS_CATALOGUE.find(x => x.code === code);
+        this.open(type.title + (p ? ' — ' + p.code : ''), p ? p.code : '', 'Requesting the ' + type.title + (p ? ' for ' + p.name + ' (' + p.code + ')' : '') + '.', p ? p.name : '', type.option);
+      }
+    };
     wait();
   }
   filesData = [
@@ -152,7 +163,24 @@ class Component extends DCLogic {
     { tag: 'REQUEST • CERTIFICATE', title: 'ISO 9001 & ISO 13485 Certificates', meta: 'Current quality-management system certification.' },
     { tag: 'REQUEST • GUIDE', title: 'Storage & Handling Guidelines', meta: 'Cold-chain, shelf-life and storage best practice.' }
   ];
-  open(title, code, msg, name) { this.setState({ modalOpen: true, submitted: false, modalTitle: title, prefillCode: code || '', prefillMsg: msg || '', prefillName: name || '' }); }
+  TYPES = {
+    COA: { title: 'Certificate of Analysis', option: 'COA' },
+    SDS: { title: 'Safety Data Sheet', option: 'SDS' },
+    TDS: { title: 'Technical Data Sheet', option: 'Technical Data Sheet' },
+    IFU: { title: 'Instructions for Use', option: 'Instructions for Use' },
+    ISO: { title: 'ISO Certificates', option: 'ISO Certificate' }
+  };
+  optionFor(title) {
+    if (/certificates/i.test(title)) return 'ISO Certificate';
+    if (/catalogue/i.test(title)) return 'Catalogue';
+    if (/guide/i.test(title)) return 'Guide';
+    if (/technical/i.test(title)) return 'Technical Data Sheet';
+    return 'Brochure';
+  }
+  open(title, code, msg, name, option) { this.setState({ modalOpen: true, submitted: false, modalTitle: title, prefillCode: code || '', prefillMsg: msg || '', prefillName: name || '' }, () => {
+    const sel = document.getElementById('d-doc');
+    if (sel) sel.value = option || '';
+  }); }
   renderVals() {
     const q = this.state.query.trim().toLowerCase();
     const data = (this.state.ready && window.EOS_CATALOGUE) ? window.EOS_CATALOGUE : [];
@@ -160,10 +188,10 @@ class Component extends DCLogic {
     if (q) results = data.filter(p => p.name.toLowerCase().includes(q) || p.code.toLowerCase().includes(q)).slice(0, 40)
       .map(p => ({
         code: p.code, name: p.name,
-        reqCoa: () => this.open('Certificate of Analysis — ' + p.code, p.code, 'Requesting the Certificate of Analysis for ' + p.name + ' (' + p.code + ').', p.name),
-        reqSds: () => this.open('Safety Data Sheet — ' + p.code, p.code, 'Requesting the Safety Data Sheet for ' + p.name + ' (' + p.code + ').', p.name)
+        reqCoa: () => this.open('Certificate of Analysis — ' + p.code, p.code, 'Requesting the Certificate of Analysis for ' + p.name + ' (' + p.code + ').', p.name, 'COA'),
+        reqSds: () => this.open('Safety Data Sheet — ' + p.code, p.code, 'Requesting the Safety Data Sheet for ' + p.name + ' (' + p.code + ').', p.name, 'SDS')
       }));
-    const files = this.filesData.map(f => ({ tag: f.tag, title: f.title, meta: f.meta, request: () => this.open(f.title, '', 'Requesting: ' + f.title + '.') }));
+    const files = this.filesData.map(f => ({ tag: f.tag, title: f.title, meta: f.meta, request: () => this.open(f.title, '', 'Requesting: ' + f.title + '.', '', this.optionFor(f.title)) }));
     return {
       query: this.state.query,
       onSearch: (e) => this.setState({ query: e.target.value }),

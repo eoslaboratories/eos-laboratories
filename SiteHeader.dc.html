@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,18 +21,18 @@
     .eos-nav .dropdown::before{content:'';position:absolute;top:-10px;left:0;right:0;height:10px}
     .eos-nav .navitem:hover .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
     .eos-nav .dropdown a{padding:9px 20px;font-size:13px;font-weight:500;color:var(--eos-gray-700);border:none;border-bottom:none}
-    .eos-nav .dropdown a:hover{background:#FAFAF8;color:#F26B21;border:none}
+    .eos-nav .dropdown a:hover{background:#FAFAF8;color:var(--eos-orange);border:none}
     /* products mega */
     .eos-nav .prodmenu{left:24px;right:24px;min-width:0;padding:22px 26px}
     .eos-nav .prodcol-h{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);padding:0 0 10px;border:none;margin-bottom:8px;display:block}
     .eos-nav .casc{padding:9px 12px;font-size:13px;font-weight:600;color:var(--eos-gray-700);display:flex;justify-content:space-between;align-items:center;border:none;border-radius:4px;line-height:1.3}
-    .eos-nav .casc:hover{background:#FAFAF8;color:#F26B21;border:none}
+    .eos-nav .casc:hover{background:#FAFAF8;color:var(--eos-orange);border:none}
     .eos-nav .prodlink{padding:5px 0;font-size:12.5px;color:var(--eos-gray-700);display:block;line-height:1.4;break-inside:avoid;border:none}
-    .eos-nav .prodlink:hover{background:none;color:#F26B21}
+    .eos-nav .prodlink:hover{background:none;color:var(--eos-orange)}
     .eos-nav .prodmore{padding:12px 0 0;font-size:11.5px;font-weight:700;color:var(--eos-orange);display:block;border:none}
     .eos-nav .prodmore:hover{color:var(--eos-orange);background:none}
     .eos-util a{color:#E8EAED}
-    .eos-util a:hover{color:#F26B21}
+    .eos-util a:hover{color:var(--eos-orange-bright)}
     .eos-nav a:focus-visible,.eos-util a:focus-visible,.eos-burger:focus-visible{outline:2px solid #F26B21;outline-offset:2px;border-radius:3px}
     .eos-burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;background:none;border:1px solid rgba(0,0,0,.12);border-radius:8px;cursor:pointer;color:var(--ink);font-size:20px}
     .eos-search-icon{display:none;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0;background:none;border:1px solid rgba(0,0,0,.12);border-radius:8px;cursor:pointer;color:var(--ink);font-size:18px}
@@ -47,6 +47,13 @@
       .eos-headrow{padding:14px 18px !important;gap:14px !important}
       .eos-logo-badge{width:56px !important;height:38px !important}
     }
+    @media(max-width:480px){
+      .eos-headrow{padding:12px 14px !important;gap:8px !important}
+      .eos-headrow > a{gap:8px !important;min-width:0}
+      .eos-headrow > div{gap:8px !important}
+      .eos-logo-badge{width:48px !important;height:33px !important}
+      .eos-tagline{display:none}
+    }
     .eos-drawer{position:fixed;inset:0;z-index:100;visibility:hidden}
     .eos-drawer.open{visibility:visible}
     .eos-drawer .scrim{position:absolute;inset:0;background:rgba(28,30,34,.5);opacity:0;transition:opacity .25s ease}
@@ -58,8 +65,8 @@
     .eos-drawer .acc-body{display:none;padding:4px 20px 14px;background:#FAFAF8;border-bottom:1px solid rgba(0,0,0,.07)}
     .eos-drawer .acc-body.show{display:block}
     .eos-drawer .acc-body a{display:block;padding:9px 0;font-size:14px;color:var(--eos-gray-700);text-decoration:none}
-    .eos-drawer .acc-body a:hover{color:#F26B21}
-    .eos-drawer .acc-sub{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#F26B21;padding:12px 0 2px}
+    .eos-drawer .acc-body a:hover{color:var(--eos-orange)}
+    .eos-drawer .acc-sub{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--eos-orange);padding:12px 0 2px}
   </style>
   <link rel="stylesheet" href="responsive.css">
 </helmet>
@@ -68,10 +75,10 @@
     <div style="display:flex;align-items:center;gap:18px;color:#E8EAED;white-space:nowrap;min-width:0;overflow:hidden">
       <span style="flex-shrink:0">+91 9892652032</span>
       <span style="color:rgba(255,255,255,.15);flex-shrink:0">|</span>
-      <a data-eos-mail href="#" style="color:#E8EAED;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" style-hover="color:#F26B21">eoslab [at] yahoo.com</a>
+      <a data-eos-mail href="#" style="color:#E8EAED;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" style-hover="color:var(--eos-orange-bright)">eoslab [at] yahoo.com</a>
     </div>
     <div style="display:flex;align-items:center;gap:18px;white-space:nowrap;flex-shrink:0" class="util-links">
-      <a href="downloads.html">COA / SDS Search</a>
+      <a href="downloads.html">COA / SDS Requests</a>
       <a href="quality.html">Quality &amp; Compliance</a>
       <a href="contact.html">Contact</a>
     </div>
@@ -82,7 +89,7 @@
       <div class="eos-logo-badge" style="width:76px;height:52px;flex-shrink:0;border-radius:8px;background:url('./eos-logo-mrp8a4e9-r2uo.png') center/cover no-repeat"></div>
       <div style="white-space:nowrap">
         <div style="font-weight:600;font-size:17px;color:var(--ink);line-height:1.1">EOS Laboratories</div>
-        <div style="font-size:9px;letter-spacing:.1em;color:var(--eos-gray-400);font-weight:600">MICROBIOLOGY MANUFACTURING</div>
+        <div class="eos-tagline" style="font-size:9px;letter-spacing:.1em;color:var(--eos-gray-400);font-weight:600">MICROBIOLOGY MANUFACTURING</div>
       </div>
     </a>
     <form class="eos-desktop-search" action="search.html" method="get" role="search" style="flex:1;display:flex;align-items:center;min-width:0;height:54px;border-radius:14px;border:1px solid #D9DEE3;background:#FAFAF8;overflow:hidden">
@@ -98,7 +105,7 @@
       <button type="submit" aria-label="Search" style="width:42px;height:42px;margin-right:6px;flex-shrink:0;background:var(--eos-orange);border:none;border-radius:10px;color:#fff;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center">⚲</button>
     </form>
     <div style="display:flex;align-items:center;gap:12px;white-space:nowrap;flex-shrink:0;margin-left:auto">
-      <a href="request-a-quote.html" class="eos-quote-icon" aria-label="Quote list" style="color:var(--eos-gray-400);font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:5px" style-hover="color:var(--eos-orange)"><span aria-hidden="true">◫</span><span>Quote List</span></a>
+      <a href="request-a-quote.html" class="eos-quote-icon" aria-label="Request a quote" style="color:var(--eos-gray-400);font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:5px" style-hover="color:var(--eos-orange)"><span aria-hidden="true">◫</span><span>Get a Quote</span></a>
       <button class="eos-search-icon" aria-label="Search" onClick="{{ openMenu }}"><span aria-hidden="true">⚲</span></button>
       <button class="eos-burger" aria-label="Open menu" aria-expanded="{{ menuExpanded }}" aria-controls="eos-mobile-drawer" onClick="{{ openMenu }}">☰</button>
     </div>
@@ -124,7 +131,7 @@
               </sc-for>
             </div>
             <div style="padding-left:16px">
-              <a href="{{ famAllHref }}" class="prodcol-h" style="color:#F26B21">{{ famName }}</a>
+              <a href="{{ famAllHref }}" class="prodcol-h" style="color:var(--eos-orange)">{{ famName }}</a>
               <div style="columns:2;column-gap:24px">
                 <sc-for list="{{ menuProds }}" as="p" hint-placeholder-count="8">
                   <a href="{{ p.href }}" class="prodlink">{{ p.name }}</a>
@@ -149,7 +156,7 @@
       <div class="navitem navitem-rel">
         <a href="resources.html">Resources ▾</a>
         <div class="dropdown">
-          <a href="downloads.html">Downloads</a>
+          <a href="downloads.html">Document Requests</a>
           <a href="products.html">Product Catalogue</a>
           <a href="quality.html">Quality &amp; Compliance</a>
           <a href="manufacturing.html">Manufacturing</a>
@@ -194,7 +201,7 @@
             <a href="{{ f.href }}">{{ f.family }} ({{ f.count }})</a>
           </sc-for>
         </sc-for>
-        <a href="products.html" style="color:#F26B21;font-weight:600;margin-top:6px">View full catalogue →</a>
+        <a href="products.html" style="color:var(--eos-orange);font-weight:600;margin-top:6px">View full catalogue →</a>
       </div>
 
       <button class="acc-head" aria-expanded="{{ sec.industries }}" onClick="{{ toggleIndustries }}">Industries <span>{{ chevIndustries }}</span></button>
@@ -209,7 +216,7 @@
 
       <button class="acc-head" aria-expanded="{{ sec.resources }}" onClick="{{ toggleResources }}">Resources <span>{{ chevResources }}</span></button>
       <div class="acc-body {{ showResources }}">
-        <a href="downloads.html">Downloads</a>
+        <a href="downloads.html">Document Requests</a>
         <a href="products.html">Product Catalogue</a>
         <a href="quality.html">Quality &amp; Compliance</a>
         <a href="manufacturing.html">Manufacturing</a>
@@ -295,13 +302,13 @@ class Component extends DCLogic {
       label: c.label, href: 'products.html?cat=' + c.key,
       onEnter: () => this.setState({ pcat: c.key, pfam: null }),
       bg: c.key === pcat ? '#FAFAF8' : 'transparent',
-      color: c.key === pcat ? '#F26B21' : 'var(--eos-gray-700)'
+      color: c.key === pcat ? 'var(--eos-orange)' : 'var(--eos-gray-700)'
     }));
     const menuFams = catFams.map(f => ({
       family: f.family, count: f.count, href: f.page || ('family.html?fam=' + f.slug),
       onEnter: () => this.setState({ pfam: f.slug }),
       bg: f.slug === pfam ? '#FAFAF8' : 'transparent',
-      color: f.slug === pfam ? '#F26B21' : 'var(--eos-gray-700)'
+      color: f.slug === pfam ? 'var(--eos-orange)' : 'var(--eos-gray-700)'
     }));
     const polyProds = [
       { name: '8-Antibiotic Polydisc', href: 'antimicrobial-polydiscs.html' },
