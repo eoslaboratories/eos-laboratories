@@ -22,7 +22,8 @@ window.EOSValidate = {
  * Posts JSON to the Apps Script endpoint. Apps Script web apps do not return
  * CORS headers for a normal fetch, so we send as a "simple" request
  * (text/plain content-type avoids the CORS preflight the endpoint can't answer)
- * and treat a resolved fetch as success. Errors are logged to the console.
+ * and treat it as sent only if the server answers with a success status and does
+ * not report an error in its JSON reply. Errors are logged to the console.
  */
 window.submitToEOS = function (formData) {
   return fetch(window.EOS_API_URL, {
@@ -30,7 +31,16 @@ window.submitToEOS = function (formData) {
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify(formData)
   }).then(function (res) {
-    return res;
+    if (!res.ok) throw new Error("Server replied with status " + res.status);
+    return res.text().then(function (body) {
+      var reply = null;
+      try { reply = JSON.parse(body); } catch (e) { /* not JSON: nothing to check */ }
+      if (reply && (reply.success === false || reply.ok === false || reply.error ||
+          /^(error|fail|failed|failure)$/i.test(String(reply.result || reply.status || "")))) {
+        throw new Error("Server reported an error: " + body.slice(0, 200));
+      }
+      return res;
+    });
   }).catch(function (err) {
     console.error("[EOS] form submission failed:", err);
     throw err;

@@ -5,8 +5,9 @@
 
 :root {
   /* ---- Base palette ---- */
-  --eos-orange:        #F97316; /* PRIMARY — "Vibrant Orange", finalized palette */
-  --eos-orange-600:    #DC5F0A; /* hover/pressed */
+  --eos-orange:        #C2410C; /* text and buttons on light backgrounds: 5.2:1 with white (WCAG AA) */
+  --eos-orange-bright: #F97316; /* "Vibrant Orange", finalized palette: accents on dark backgrounds */
+  --eos-orange-600:    #9A3412; /* hover/pressed */
   --eos-orange-100:    #FDE3CC; /* tint for chips/backgrounds */
   --eos-orange-50:     #FEF1E4;
 
@@ -18,7 +19,7 @@
 
   --eos-charcoal:      #1A1A1A; /* secondary swatch — primary text on white */
   --eos-gray-700:      #4A4E55;
-  --eos-gray-400:      #8A929C;
+  --eos-gray-400:      #626A74; /* 5:1+ on white and light grey (WCAG AA) */
   --eos-gray-200:      #DDE3E9; /* "light gray" secondary swatch */
   --eos-gray-100:      #F8FAFC; /* "Light Grey" per finalized palette spec */
   --eos-white:         #FFFFFF; /* PRIMARY — dominant 60% surface */
