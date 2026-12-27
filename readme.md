@@ -94,3 +94,7 @@ More formats (email banner, WhatsApp creative variants, full brochure/catalogue 
 - **Icons**: Lucide is a substitution for an icon system that visually exists in the brand sheet but has no extractable source files — see Iconography above.
 - **Palette update (Jul 2026):** EOS finalized the palette as **Royal Blue `#2563EB` + Vibrant Orange `#F97316`** (+ Light Grey `#F8FAFC`) — one of the candidates from the `WhatsApp Image ...10.42.0*` exploration screenshots — superseding the brand-guideline-sheet's originally documented `#2F7CCB`/`#F68634`. `tokens/colors.css` reflects this final decision; the brand sheet is retained only as historical/typography/iconography reference.
 - **No component library, codebase, or Figma file was attached** — all components/templates below are original layouts authored from the catalogue/banner reference material, not "recreations" of an existing UI kit.
+
+## Product and range pages
+
+The files in `product/` and `range/`, and `sitemap.xml`, are built from `catalogue-data.js`. After any change to the catalogue, run `node tools/build-catalogue-pages.mjs` and commit the result.

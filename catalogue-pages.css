@@ -1,0 +1,30 @@
+/* Product and range pages built by tools/build-catalogue-pages.mjs */
+:root { --ink: #2B2F36; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; font-family: var(--font-body); }
+a { color: inherit; text-decoration: none; }
+.serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+main a:hover { text-decoration: underline; }
+
+.split, .range { max-width: 1260px; margin: 0 auto; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; padding: 44px 40px 56px; }
+.actions { align-self: start; display: grid; gap: 12px; border: 1px solid var(--color-border-default); border-radius: 6px; padding: 26px; }
+.specs { margin: 0; }
+.specs > div { display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--color-border-default); font-size: 14px; line-height: 1.5; }
+.specs dt { color: var(--eos-gray-400); }
+.specs dd { margin: 0; font-weight: 500; }
+
+.range { padding: 34px 40px 72px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.chips a { font-size: 13px; font-weight: 600; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--color-border-default); color: var(--eos-gray-700); }
+.chips a[aria-current] { background: var(--eos-orange); border-color: var(--eos-orange); color: #fff; }
+.plist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); column-gap: 32px; }
+.plist a { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid var(--color-border-default); font-size: 14.5px; line-height: 1.4; }
+.plist .ref { font-family: monospace; font-size: 12.5px; color: var(--eos-gray-400); overflow-wrap: anywhere; }
+.cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; background: var(--eos-gray-100); border-radius: 6px; padding: 32px; margin-top: 44px; }
+
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; gap: 32px; padding: 30px 20px 44px; }
+  .range { padding: 26px 20px 52px; }
+  .specs > div { grid-template-columns: 120px 1fr; gap: 14px; }
+}
